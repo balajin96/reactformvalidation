@@ -5,7 +5,7 @@ import { Label } from "@/components/ui/label"
 
 function Field({ className, ...props }) {
   return (
-    <div data-slot="field" className={cn("grid gap-2", className)} {...props} />
+    <div data-slot="field" className={cn("gap-2 grid", className)} {...props} />
   )
 }
 
@@ -19,7 +19,7 @@ function FieldDescription({ className, ...props }) {
   return (
     <p
       data-slot="field-description"
-      className={cn("text-sm text-muted-foreground", className)}
+      className={cn("text-muted-foreground text-sm", className)}
       {...props}
     />
   )

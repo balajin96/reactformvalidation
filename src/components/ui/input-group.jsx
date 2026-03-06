@@ -7,7 +7,7 @@ function InputGroup({ className, ...props }) {
   return (
     <div
       data-slot="input-group"
-      className={cn("relative flex w-full items-center", className)}
+      className={cn("relative flex items-center w-full", className)}
       {...props}
     />
   )
@@ -28,7 +28,7 @@ function InputGroupAddon({ className, align = "inline-end", ...props }) {
     <div
       data-slot="input-group-addon"
       className={cn(
-        "absolute top-1/2 -translate-y-1/2 text-muted-foreground",
+        "top-1/2 absolute text-muted-foreground -translate-y-1/2",
         align === "inline-start" ? "left-3" : "right-3",
         className
       )}

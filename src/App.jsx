@@ -46,23 +46,23 @@ const App = () => {
 
 
   return (
-    <main className="relative min-h-svh overflow-hidden bg-slate-950 text-slate-100">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(59,130,246,0.35),transparent_35%),radial-gradient(circle_at_80%_0%,rgba(16,185,129,0.25),transparent_30%),linear-gradient(135deg,#020617,#0f172a)]" />
+    <main className="relative bg-slate-950 min-h-svh overflow-hidden text-slate-100">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(59,130,246,0.35),transparent_35%),radial-gradient(circle_at_80%_0%,rgba(16,185,129,0.25),transparent_30%),linear-gradient(135deg,#020617,#0f172a)] pointer-events-none" />
 
-      <div className="relative mx-auto grid min-h-svh max-w-6xl items-center gap-10 px-6 py-10 lg:grid-cols-[1.1fr_0.9fr]">
+      <div className="relative items-center gap-10 grid lg:grid-cols-[1.1fr_0.9fr] mx-auto px-6 py-10 max-w-6xl min-h-svh">
         <section className="hidden lg:block">
-          <p className="mb-4 inline-block rounded-full border border-white/20 bg-white/5 px-4 py-1 text-sm tracking-wide text-slate-300">
+          <p className="inline-block bg-white/5 mb-4 px-4 py-1 border border-white/20 rounded-full text-slate-300 text-sm tracking-wide">
             Dashboard Access
           </p>
-          <h1 className="max-w-xl text-5xl font-bold leading-tight text-white">
+          <h1 className="max-w-xl font-bold text-white text-5xl leading-tight">
             Secure login for your workspace
           </h1>
-          <p className="mt-6 max-w-lg text-lg text-slate-300">
+          <p className="mt-6 max-w-lg text-slate-300 text-lg">
             Manage projects, monitor activity, and collaborate faster from one place.
           </p>
         </section>
 
-        <Card className="mx-auto w-full max-w-md border-white/20 bg-white/90 py-8 text-slate-900 shadow-2xl backdrop-blur">
+        <Card className="bg-white/90 shadow-2xl backdrop-blur mx-auto py-8 border-white/20 w-full max-w-md text-slate-900">
           <CardHeader className="space-y-2">
             <CardTitle className="text-3xl">Create Account</CardTitle>
             <CardDescription className="text-slate-500">
@@ -71,8 +71,8 @@ const App = () => {
           </CardHeader>
 
           <CardContent>
-            <form className="grid gap-5" onSubmit={handleSubmit(onSubmit)}>
-              <div className="grid gap-2">
+            <form className="gap-5 grid" onSubmit={handleSubmit(onSubmit)}>
+              <div className="gap-2 grid">
                 <Label htmlFor="name">Name</Label>
                 <Input
                   id="name"
@@ -80,10 +80,10 @@ const App = () => {
                   placeholder="John Doe"
                   {...register('name')}
                 />
-                {errors.name && <span className="text-sm text-red-500">{errors.name.message}</span>}
+                {errors.name && <span className="text-red-500 text-sm">{errors.name.message}</span>}
               </div>
 
-              <div className="grid gap-2">
+              <div className="gap-2 grid">
                 <Label htmlFor="email">Email</Label>
                 <Input
                   id="email"
@@ -91,7 +91,7 @@ const App = () => {
                   placeholder="m@example.com"
                   {...register('email')}
                 />
-                {errors.email && <span className="text-sm text-red-500">{errors.email.message}</span>}
+                {errors.email && <span className="text-red-500 text-sm">{errors.email.message}</span>}
               </div>
 
               <Field>
@@ -109,14 +109,14 @@ const App = () => {
                       type="button"
                       onClick={() => setShowNewPassword((prev) => !prev)}
                       aria-label={showNewPassword ? 'Hide password' : 'Show password'}
-                      className="inline-flex h-7 w-7 items-center justify-center rounded-sm text-slate-500 hover:text-slate-900"
+                      className="inline-flex justify-center items-center rounded-sm w-7 h-7 text-slate-500 hover:text-slate-900"
                     >
                       {showNewPassword ? <EyeOffIcon className="size-4" /> : <EyeIcon className="size-4" />}
                     </button>
                   </InputGroupAddon>
                 </InputGroup>
                 {errors.newPassword && (
-                  <span className="text-sm text-red-500">{errors.newPassword.message}</span>
+                  <span className="text-red-500 text-sm">{errors.newPassword.message}</span>
                 )}
               </Field>
 
@@ -135,18 +135,18 @@ const App = () => {
                       type="button"
                       onClick={() => setShowConfirmPassword((prev) => !prev)}
                       aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
-                      className="inline-flex h-7 w-7 items-center justify-center rounded-sm text-slate-500 hover:text-slate-900"
+                      className="inline-flex justify-center items-center rounded-sm w-7 h-7 text-slate-500 hover:text-slate-900"
                     >
                       {showConfirmPassword ? <EyeOffIcon className="size-4" /> : <EyeIcon className="size-4" />}
                     </button>
                   </InputGroupAddon>
                 </InputGroup>
                 {errors.confirmPassword && (
-                  <span className="text-sm text-red-500">{errors.confirmPassword.message}</span>
+                  <span className="text-red-500 text-sm">{errors.confirmPassword.message}</span>
                 )}
               </Field>
 
-              <Button type="submit" className="mt-1 w-full bg-slate-900 text-white hover:bg-slate-800">
+              <Button type="submit" className="bg-slate-900 hover:bg-slate-800 mt-1 w-full text-white">
                 Sign up
               </Button>
             </form>
